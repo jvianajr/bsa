@@ -35,6 +35,9 @@ export const MENU = [
 // (imagens em public/images/menu, tiradas das fotos IMG_1701 a 1707). Para voltar ao texto, false.
 const MENU_A_MAO = true
 const ALTURA_LETRA = 1.15 // em em: altura de uma palavra de altura média (72 px no PNG)
+// parte de cada imagem que fica abaixo da linha de base (o rabo do ç, do p...), medida nos PNGs:
+// as palavras se alinham pela linha de base, como "mediação" (28/11)
+const ABAIXO_DA_BASE = { inicio: 0.051, colecoes: 0.148, mapa: 0.117, nuvem: 0.121, mediacao: 0.099, ecos: 0.06, fichatecnica: 0.097 }
 
 function PalavraAMao({ mao, nome }) {
   const [arquivo, largura, altura, escala = 1] = mao // escala: ajuste fino do tamanho de cada palavra (28/11)
@@ -43,7 +46,7 @@ function PalavraAMao({ mao, nome }) {
     <>
       <span className='pular-leitor'>{nome}</span>
       <span aria-hidden='true' className={styles.palavra_mao}
-        style={{ '--palavra': `url(/images/menu/menu-${arquivo}.png)`, height: `${h}em`, width: `${h * largura / altura}em` }} />
+        style={{ '--palavra': `url(/images/menu/menu-${arquivo}.png)`, height: `${h}em`, width: `${h * largura / altura}em`, marginBottom: `-${(h * (ABAIXO_DA_BASE[arquivo] || 0)).toFixed(3)}em` }} />
     </>
   )
 }

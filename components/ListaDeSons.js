@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { mostrarTituloAoAbrir } from '../lib/acordeao'
 import Link from 'next/link'
 import BotaoDownload from './BotaoDownload'
+import ComentariosDoSom from './ComentariosDoSom'
 
 // Seta que gira quando a janela abre
 export const Seta = () => (
@@ -68,14 +69,7 @@ export default function ListaDeSons({ sons, mostrarColecao = false, aoClicarTag 
                 ({som.num_downloads.toLocaleString('pt-BR')} {som.num_downloads === 1 ? 'download' : 'downloads'})
               </span>
               <span className='espaco' />
-              <a href={`https://freesound.org/s/${som.id}/`} target='_blank' rel='noreferrer' className='t-xs cor-600 link'>
-                + informações
-              </a>
-              {som.temLocal && (
-                <a href={`https://freesound.org/people/jose.viana/sounds/${som.id}/geotag/`} target='_blank' rel='noreferrer' className='t-xs cor-600 link'>
-                  ver localização
-                </a>
-              )}
+              <ComentariosDoSom som={som} />
             </div>
             {som.agradecimentos && (
               <p className='t-xs cor-700 pb-2'>Agradecimentos: {som.agradecimentos}</p>
