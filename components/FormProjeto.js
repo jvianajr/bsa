@@ -66,7 +66,7 @@ export default function FormProjeto() {
         <input className='campo' name='link' type='text' inputMode='url' autoCapitalize='off' spellCheck={false} placeholder='Link para ver ou ouvir o projeto (opcional)' maxLength={400} />
         <input className='campo' name='sons' placeholder='Quais sons ou coleções você usou? (opcional)' maxLength={400} />
         <textarea className='campo' name='descricao' placeholder='Conte-nos sobre o projeto (opcional, até umas 5 linhas)' rows={5} maxLength={600} />
-        <input className='campo' name='imagens' type='text' inputMode='url' autoCapitalize='off' spellCheck={false} placeholder='Link para imagens do projeto (opcional: Google Drive, Dropbox, Instagram...)' maxLength={400} />
+        <input className='campo' name='imagens' type='text' inputMode='url' autoCapitalize='off' spellCheck={false} placeholder='Link para uma imagem do projeto: capa, foto ou cartaz (opcional: Google Drive, Instagram, Dropbox...)' maxLength={400} />
         <div aria-hidden='true' className='armadilha'>
           <input name='bsa_verificacao' tabIndex={-1} autoComplete='new-password' defaultValue='' />
         </div>

@@ -26,9 +26,9 @@ export const MENU = [
   { href: '/colecoes', nome: 'Coleções', mao: ['colecoes', 331, 88] },
   { href: '/mapa', nome: 'Mapa', mao: ['mapa', 207, 60] },
   { href: '/nuvem', nome: 'Nuvem', mao: ['nuvem', 266, 66] },
-  { href: '/mediacao', nome: 'Mediação', mao: ['mediacao', 339, 91] },
-  { href: '/ecos', nome: 'Ecos', mao: ['ecos', 159, 50] },
-  { href: '/ficha-tecnica', nome: 'Ficha técnica', mao: ['fichatecnica', 495, 72] },
+  { href: '/mediacao', nome: 'Mediação', mao: ['mediacao', 339, 91, 1.07] },
+  { href: '/ecos', nome: 'Ecos', mao: ['ecos', 159, 50, 1.15] },
+  { href: '/ficha-tecnica', nome: 'Ficha técnica', mao: ['fichatecnica', 495, 72, 1.05] },
 ]
 
 // Experimento (28/11): menu do computador com as palavras escritas à mão pelo autor
@@ -37,8 +37,8 @@ const MENU_A_MAO = true
 const ALTURA_LETRA = 1.15 // em em: altura de uma palavra de altura média (72 px no PNG)
 
 function PalavraAMao({ mao, nome }) {
-  const [arquivo, largura, altura] = mao
-  const h = (altura / 72) * ALTURA_LETRA
+  const [arquivo, largura, altura, escala = 1] = mao // escala: ajuste fino do tamanho de cada palavra (28/11)
+  const h = (altura / 72) * ALTURA_LETRA * escala
   return (
     <>
       <span className='pular-leitor'>{nome}</span>
