@@ -31,7 +31,7 @@ export async function getStaticProps() {
       quant: semFreesound ? null : colecoes.reduce((total, c) => total + c.numSons, 0),
       numColecoes: colecoes.length,
     },
-    revalidate: semFreesound ? 60 : 3600 // a página inicial continua de hora em hora (o texto dos números diz isso)
+    revalidate: semFreesound ? 60 : ATUALIZAR_A_CADA // os números vêm do acervo, renovado uma vez por dia
   }
 }
 
@@ -136,7 +136,7 @@ export default function Home({ quant, numColecoes, downloads, visitas, idsDosSon
             <p className='centro t-sm'>
               {visitas > 0 && <>Este site está online desde 2022 e recebeu <b>{visitas.toLocaleString('pt-BR')} visitas</b> desde {VISITAS_DESDE}. </>}
               {downloads > 0 && <>Ao todo, <b>{downloads.toLocaleString('pt-BR')} downloads</b> foram feitos de elementos do Banco Sonoro Amazônico.</>}
-              {' '}Os números se atualizam de hora em hora.
+              {' '}Os números se atualizam diariamente.
             </p>
           )}
           <p className='centro pt-7'>Agradecemos a visita!</p>

@@ -9,7 +9,7 @@ export default async function handler(req, res) {
   if (!tags.length || !tags.every((t) => /^[a-z0-9-]{1,60}$/.test(t))) return res.status(400).json({ erro: 'palavra inválida' })
   try {
     const sons = (await buscarSonsPorTag(tags)).map(prepararSom)
-    res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400')
+    res.setHeader('Cache-Control', 'public, s-maxage=86400, stale-while-revalidate=604800')
     return res.status(200).json({ tags, rotulos: tags.map(rotuloDaTag), sons })
   } catch (e) {
     console.error('sons-da-palavra:', e.message)
