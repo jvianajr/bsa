@@ -1,32 +1,56 @@
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
+import OBRAS from '../lib/obras'
 
-// Faixa com o espectrograma de uma obra, na largura do texto. Ao clicar, abre a imagem
-// inteira num popup grande, com o texto de identificação.
-//   faixa:   imagem recortada em faixa (a que aparece na página)
-//   inteira: imagem completa (a que abre no popup)
-//   alt:     descrição da imagem para leitores de tela
-//   titulo, serie, ano, autoria: o texto de identificação
-export default function FaixaObra({ faixa, faixaLargura, faixaAltura, inteira, inteiraLargura, inteiraAltura, alt, titulo, serie, ano, autoria }) {
+const LARGURA = 1440, ALTURA = 277 // medida de todas as faixas
+
+// Faixa com o espectrograma de uma obra, na largura do texto, sorteada em lib/obras.js a cada visita
+// (sem repetir a da visita anterior). Ao clicar, abre a imagem inteira num popup grande, com a ficha técnica.
+// O sorteio acontece no navegador, porque a página fica guardada e é a mesma para todo mundo;
+// até lá, o espaço da faixa fica reservado. Sem JavaScript, aparece a primeira da lista.
+export default function FaixaObra() {
   const ref = useRef(null)
-  const legenda = <><i>{titulo}</i>. {serie}, {ano}.</>
+  const [obra, setObra] = useState(null)
+
+  useEffect(() => {
+    let anterior = null
+    try { anterior = sessionStorage.getItem('bsa-obra') } catch {}
+    const opcoes = OBRAS.filter((o) => o.arquivo !== anterior)
+    const sorteada = opcoes[Math.floor(Math.random() * opcoes.length)]
+    try { sessionStorage.setItem('bsa-obra', sorteada.arquivo) } catch {}
+    setObra(sorteada)
+  }, [])
+
+  if (!obra) {
+    const o = OBRAS[0]
+    return (
+      <figure className='faixa-obra'>
+        <div className='faixa-obra-espaco' style={{ aspectRatio: `${LARGURA} / ${ALTURA}` }}>
+          <noscript><img src={`/images/${o.arquivo}.jpg`} width={LARGURA} height={ALTURA} alt={o.alt} /></noscript>
+        </div>
+        <figcaption><noscript><Ficha obra={o} /></noscript>&nbsp;</figcaption>
+      </figure>
+    )
+  }
+
   return (
     <figure className='faixa-obra'>
       <button type='button' className='faixa-obra-abrir' onClick={() => ref.current.showModal()}
-        aria-label={`Ver em tamanho grande: ${titulo}`}>
-        <Image src={faixa} width={faixaLargura} height={faixaAltura} alt={alt} />
+        aria-label={`Ver em tamanho grande: ${obra.titulo}`}>
+        <Image src={`/images/${obra.arquivo}.jpg`} width={LARGURA} height={ALTURA} alt={obra.alt} loading='eager' />
       </button>
-      <figcaption>{legenda} <button type='button' className='faixa-obra-link' onClick={() => ref.current.showModal()}>ver em tamanho grande</button></figcaption>
+      <figcaption><Ficha obra={obra} /> <button type='button' className='faixa-obra-link' onClick={() => ref.current.showModal()}>ver em tamanho grande</button></figcaption>
 
-      <dialog ref={ref} className='janela-obra' aria-label={titulo}
+      <dialog ref={ref} className='janela-obra' aria-label={obra.titulo}
         onClick={(e) => { if (e.target === e.currentTarget) ref.current.close() }}>
         <button type='button' className='janela-palavra-fechar janela-obra-fechar' onClick={() => ref.current.close()}>fechar ✕</button>
-        <Image src={inteira} width={inteiraLargura} height={inteiraAltura} alt={alt} sizes='92vw' />
-        <div className='janela-obra-texto'>
-          <p>{legenda}</p>
-          {autoria && <p className='t-sm'>{autoria}</p>}
-        </div>
+        <Image src={`/images/${obra.arquivo}-inteiro.jpg`} width={obra.largura} height={obra.altura} alt={obra.alt} sizes='92vw' />
+        <div className='janela-obra-texto'><p><Ficha obra={obra} /></p></div>
       </dialog>
     </figure>
   )
+}
+
+function Ficha({ obra }) {
+  return <><i>{obra.titulo}</i>. {obra.serie}. {obra.autoria}, {obra.ano}.</>
 }

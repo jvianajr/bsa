@@ -337,6 +337,7 @@ footer .icone { width: 22px; height: 22px; } /* ícones do rodapé, 10% maiores 
 .faixa-obra img { display: block; width: 100%; height: auto; border-radius: 2px; transition: opacity .2s; }
 .faixa-obra-abrir:hover img { opacity: .85; }
 .faixa-obra figcaption { margin-top: .4rem; font-size: .75rem; color: var(--texto); text-align: right; } /* tamanho e cor do texto do rodapé (t-xs) */
+.faixa-obra-espaco { background: #5a5a5a; opacity: .25; border-radius: 2px; } /* antes do sorteio */
 .faixa-obra-link { color: var(--verde-escuro); font-size: inherit; margin-left: .35rem; transition: color .2s; }
 .faixa-obra-link:hover { color: var(--texto); }
 /* popup grande da obra */

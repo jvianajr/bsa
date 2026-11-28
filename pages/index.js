@@ -77,11 +77,8 @@ export default function Home({ quant, numColecoes, downloads, visitas, idsDosSon
       <div className='container'>
         <div className='pilha g-4 pb-5'>
           <Cabecalho titulo="Uma coleção de sons" subtitulo={<>para escutar (<i>com fones de ouvido</i>).</>} pb="12" />
-          {/* 28/11: faixa com um espectrograma (Tambor de crioula; antes, Recado da Cigarra) no lugar do desenho circular (BichinhosAnimados) */}
-          <FaixaObra faixa='/images/tambor-de-crioula.jpg' faixaLargura={1440} faixaAltura={277}
-            inteira='/images/tambor-de-crioula-inteiro.jpg' inteiraLargura={2000} inteiraAltura={1013}
-            alt='Espectrograma do tambor de crioula no Centro de São Luís: faixas verticais claras e escuras, as batidas dos tambores, com desenhos miúdos das vozes entre elas'
-            titulo='Tambor de crioula no Centro de São Luis' serie='Waveform' ano='2026' autoria='José Viana · Banco Sonoro Amazônico' />
+          {/* faixa com um espectrograma, sorteado a cada visita entre os de lib/obras.js (29/11) */}
+          <FaixaObra />
           <p className='pt-10'>O <b>Banco Sonoro Amazônico</b> é um projeto de construção e partilha de sons, registrados a partir de experiências de deslocamento, de convívio e de escuta das múltiplas realidades da Amazônia.</p>
           <p>Os sons são disponibilizados gratuitamente para usos não comerciais pela plataforma <i>freesound.org</i>, sob licença <i>Creative Commons</i> CC BY-NC 4.0.</p>
           <p>Atualmente o BSA está na versão 2.0 (com a <Link href="/etapa-carajas"><b>etapa Carajás</b></Link>) e conta com {quant ? <b>{quant} elementos sonoros</b> : 'elementos sonoros'}, organizados em <i>{numColecoes} coleções</i>.</p>

@@ -38,7 +38,7 @@ export async function getStaticProps({ params }) {
     props: {
       colecao,
       infopack: {
-        name: pacote.name || colecao.nome,
+        name: colecao.nome, // o nome é o do site (lib/colecoes.js), mesmo que o pacote no Freesound tenha outro (28/11)
         description: pacote.description || '',
         num_sounds: sons.length,
       },
