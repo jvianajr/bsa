@@ -17,6 +17,9 @@ export default function FormProjeto() {
     const d = Object.fromEntries(new FormData(e.currentTarget))
     if (d.bsa_verificacao) return setEstado('ok') // campo anti-robô
     setEstado('enviando')
+    // links aceitos sem "https://" (ex.: joseviana.com); o endereço completo vai na mensagem (28/11)
+    const comoLink = (v) => { const t = String(v || '').trim(); return !t ? '' : /^[a-z]+:\/\//i.test(t) ? t : `https://${t}` }
+    d.link = comoLink(d.link); d.imagens = comoLink(d.imagens)
     const mensagem = [
       '[PROJETO COM SONS DO BSA]',
       '',
@@ -60,10 +63,10 @@ export default function FormProjeto() {
         <input className='campo' name='nome' placeholder='Seu nome ou do coletivo' required maxLength={120} />
         <input className='campo' name='email' type='email' placeholder='Seu e-mail' required maxLength={200} />
         <input className='campo' name='titulo' placeholder='Nome do projeto' required maxLength={160} />
-        <input className='campo' name='link' type='url' placeholder='Link para ver ou ouvir o projeto (opcional)' maxLength={400} />
+        <input className='campo' name='link' type='text' inputMode='url' autoCapitalize='off' spellCheck={false} placeholder='Link para ver ou ouvir o projeto (opcional)' maxLength={400} />
         <input className='campo' name='sons' placeholder='Quais sons ou coleções você usou? (opcional)' maxLength={400} />
         <textarea className='campo' name='descricao' placeholder='Conte-nos sobre o projeto (opcional, até umas 5 linhas)' rows={5} maxLength={600} />
-        <input className='campo' name='imagens' type='url' placeholder='Link para imagens do projeto (opcional: Google Drive, Dropbox, Instagram...)' maxLength={400} />
+        <input className='campo' name='imagens' type='text' inputMode='url' autoCapitalize='off' spellCheck={false} placeholder='Link para imagens do projeto (opcional: Google Drive, Dropbox, Instagram...)' maxLength={400} />
         <div aria-hidden='true' className='armadilha'>
           <input name='bsa_verificacao' tabIndex={-1} autoComplete='new-password' defaultValue='' />
         </div>
