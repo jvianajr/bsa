@@ -8,6 +8,8 @@ export default function ComentariosDoSom({ som }) {
   const router = useRouter()
   const janelaLer = useRef(null)
   const janelaEscrever = useRef(null)
+  const janelaMapa = useRef(null)
+  const [mapaAberto, setMapaAberto] = useState(false) // o mapa só carrega quando a janela abre
   const [lista, setLista] = useState(null) // null = ainda não carregou
   const [erro, setErro] = useState('')
   const [num, setNum] = useState(som.num_comments || 0)
@@ -58,8 +60,28 @@ export default function ComentariosDoSom({ som }) {
       </button>
       <button type='button' className='t-xs cor-600 link' onClick={abrirComentar}>comentar</button>
       <a href={`https://freesound.org/s/${som.id}/`} target='_blank' rel='noreferrer' className='t-xs cor-600 link'>+ info</a>
-      {som.temLocal && (
+      {som.temLocal && (som.local ? (
+        <button type='button' className='t-xs cor-600 link' onClick={() => { setMapaAberto(true); janelaMapa.current.showModal() }}>localização</button>
+      ) : (
         <a href={`https://freesound.org/people/jose.viana/sounds/${som.id}/geotag/`} target='_blank' rel='noreferrer' className='t-xs cor-600 link'>localização</a>
+      ))}
+
+      {/* janela: localização do som, no mapa do Freesound centrado no ponto da gravação (28/11) */}
+      {som.local && (
+        <dialog ref={janelaMapa} className='janela-palavra janela-comentarios janela-mapa' aria-label={`Localização: ${som.name}`} onClick={fecharAoClicarFora(janelaMapa)}>
+          <div className='janela-palavra-topo'>
+            <h2>localização <span className='peso-normal cor-600'>· {som.name.split(/\s+\[(?:mono|stereo)\]|\s+\|/i)[0]}</span></h2>
+            <button type='button' className='janela-palavra-fechar' onClick={() => janelaMapa.current.close()}>fechar ✕</button>
+          </div>
+          <div className='mapa-janela'>
+            {mapaAberto && (
+              <iframe title={`Mapa: ${som.name}`} loading='lazy'
+                src={`https://freesound.org/embed/geotags_box/iframe/?c_lat=${som.local.lat}&c_lon=${som.local.lon}&z=14&username=jose.viana`} />
+            )}
+          </div>
+          <p className='t-xs cor-600 pt-2'>O ponto no centro do mapa é o lugar da gravação; os outros pontos são sons vizinhos do Banco Sonoro Amazônico.{' '}
+            <a href={`https://freesound.org/people/jose.viana/sounds/${som.id}/geotag/`} target='_blank' rel='noreferrer' className='link'>ver no Freesound</a></p>
+        </dialog>
       )}
 
       {/* janela: comentários do som */}

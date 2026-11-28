@@ -360,3 +360,47 @@ footer .icone { width: 22px; height: 22px; } /* ícones do rodapé, 10% maiores 
 /* retrato na página José Viana (28/11) */
 .retrato { margin: 0; }
 .retrato img { display: block; width: 100%; height: auto; border-radius: 2px; }
+.retrato figcaption { margin-top: .4rem; font-size: .75rem; color: var(--texto); text-align: right; } /* como a legenda da faixa da página inicial */
+
+/* janela da localização do som (28/11) */
+.janela-mapa { width: min(94vw, 860px); }
+.mapa-janela { position: relative; width: 100%; height: min(62vh, 520px); border-radius: 4px; overflow: hidden; background: var(--cinza-100, #EDF2F7); }
+.mapa-janela iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* galeria horizontal (página da etapa Carajás, 28/11): imagens da mesma altura, em linha, com rolagem própria */
+.grade-larga-galeria { width: min(1240px, calc(100vw - 32px)); margin: 1rem auto 0; }
+.galeria-horizontal { display: flex; align-items: stretch; gap: .6rem; overflow-x: auto; overflow-y: hidden; padding-bottom: .9rem;
+  scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--verde-escuro) rgba(0,0,0,.08); }
+.galeria-horizontal::-webkit-scrollbar { height: 8px; }
+.galeria-horizontal::-webkit-scrollbar-track { background: rgba(0,0,0,.08); border-radius: 4px; }
+.galeria-horizontal::-webkit-scrollbar-thumb { background: var(--verde-escuro); border-radius: 4px; }
+.galeria-horizontal:focus-visible { outline: 2px solid #3182CE; outline-offset: 4px; }
+.galeria-item { flex: none; padding: 0; border: 0; background: none; cursor: zoom-in; scroll-snap-align: start; }
+/* setas nas pontas da faixa e arrastar com o mouse (28/11) */
+.galeria-moldura { position: relative; }
+.galeria-horizontal { cursor: grab; }
+.galeria-horizontal.arrastando { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.galeria-horizontal.arrastando .galeria-item { cursor: grabbing; }
+.galeria-passo { position: absolute; top: calc(50% - .45rem); transform: translateY(-50%); z-index: 2; width: 2.5rem; height: 2.5rem;
+  border-radius: 50%; font-size: 1.6rem; line-height: 1; color: var(--texto); background: rgba(255,255,255,.85);
+  box-shadow: 0 1px 6px rgba(0,0,0,.25); transition: opacity .2s, background .2s; }
+.galeria-passo:hover { background: #fff; }
+.galeria-passo:focus-visible { outline: 2px solid #3182CE; outline-offset: 2px; }
+.galeria-passo:disabled { opacity: 0; pointer-events: none; }
+.galeria-passo-esq { left: .5rem; }
+.galeria-passo-dir { right: .5rem; }
+.galeria-item:focus-visible { outline: 3px solid #3182CE; outline-offset: -3px; }
+.galeria-item img { display: block; height: clamp(180px, 34vh, 300px); width: auto; border-radius: 2px; transition: opacity .2s; }
+.galeria-item:hover img, .galeria-item:focus-visible img { opacity: .85; }
+.janela-galeria { width: min(96vw, 1400px); }
+.galeria-grande { display: flex; align-items: center; gap: .5rem; }
+.galeria-grande img { flex: 1; min-width: 0; max-height: 76vh; width: auto; height: auto; object-fit: contain; margin: 0 auto; }
+.galeria-seta { flex: none; font-size: 2rem; line-height: 1; padding: .25rem .6rem; color: var(--cinza-700); border-radius: 4px; }
+.galeria-seta:hover { background: rgba(0,0,0,.06); }
+.galeria-legenda { margin-top: .75rem; font-size: .8125rem; }
+
+/* fim da página da etapa Carajás: logos de apoio institucional, na mesma linha, com a mesma altura (28/11) */
+.bloco-final { border-top: 1px solid var(--cinza-200); padding-top: 2rem; }
+.regua-apoio { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2.25rem; }
+.regua-apoio img { height: 56px; width: auto; }
+.regua-apoio img.logo-fotoativa { height: 39px; } /* 30% menor (28/11) */

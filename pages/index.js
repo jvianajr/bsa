@@ -84,7 +84,7 @@ export default function Home({ quant, numColecoes, downloads, visitas, idsDosSon
             titulo='Tambor de crioula no Centro de São Luis' serie='Waveform' ano='2026' autoria='José Viana · Banco Sonoro Amazônico' />
           <p className='pt-10'>O <b>Banco Sonoro Amazônico</b> é um projeto de construção e partilha de sons, registrados a partir de experiências de deslocamento, de convívio e de escuta das múltiplas realidades da Amazônia.</p>
           <p>Os sons são disponibilizados gratuitamente para usos não comerciais pela plataforma <i>freesound.org</i>, sob licença <i>Creative Commons</i> CC BY-NC 4.0.</p>
-          <p>Atualmente o BSA está na versão 2.0 e conta com {quant ? <b>{quant} elementos sonoros</b> : 'elementos sonoros'}, organizados em <i>{numColecoes} coleções</i>.</p>
+          <p>Atualmente o BSA está na versão 2.0 (com a <Link href="/etapa-carajas"><b>etapa Carajás</b></Link>) e conta com {quant ? <b>{quant} elementos sonoros</b> : 'elementos sonoros'}, organizados em <i>{numColecoes} coleções</i>.</p>
         </div>
         <div className='acordeao pt-10 pb-10'>
           <Janela grupo='inicio' titulo="Qual a intenção do projeto?">

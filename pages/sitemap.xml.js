@@ -3,7 +3,7 @@
 import { buscarColecoesVisiveis } from '../lib/freesound'
 import { SITE } from '../components/Seo'
 
-const FIXAS = ['/', '/colecoes', '/mapa', '/nuvem', '/mediacao', '/ecos', '/ficha-tecnica', '/contato', '/acessibilidade', '/jose-viana']
+const FIXAS = ['/', '/colecoes', '/mapa', '/nuvem', '/mediacao', '/ecos', '/ficha-tecnica', '/contato', '/acessibilidade', '/jose-viana', '/etapa-carajas']
 
 export async function getServerSideProps({ res }) {
   const colecoes = await buscarColecoesVisiveis().catch(() => [])

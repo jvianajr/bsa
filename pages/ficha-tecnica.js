@@ -1,8 +1,10 @@
 import Seo from '../components/Seo'
 import Image from 'next/image'
+import Link from 'next/link'
 import Logos from '../components/Logos'
 import Cabecalho from '../components/Cabecalho'
 import Janela from '../components/Janela'
+import { AGRADECIMENTOS_CARAJAS } from '../lib/agradecimentos'
 
 // Ficha técnica: créditos gerais e, em janelas que abrem e fecham, os créditos de cada etapa do projeto.
 
@@ -20,17 +22,7 @@ function Credito({ titulo, children }) {
   )
 }
 
-// Agradecimentos da etapa Carajás, por lugar
-const AGRADECIMENTOS_CARAJAS = [
-  ['São Luís, MA', 'Ramusyo Brasil, Carolla Ramos, Renata Figueiredo e Victor Sarmento'],
-  ['Alto Alegre do Pindaré, MA', 'Jerônio e Jorge'],
-  ['Parauapebas, PA', 'Juan Baez, Dany Pimentel, Deyvid Roger, Jacqueline Oliveira e Círia'],
-  ['Marabá, PA', 'Amanda Gondim, Margareth Gondim e Mano Souza; Thiago Martins, Tarcilene Varella, Zequinha, Fabio Oliveira e Gabriel Lopes, da Comuna CEPASP; Deíze Botelho e Jairon Gomes, do Instituto Pontal; Clara, Claudenir e Claudelice Santos do Instituto Zé Cláudio e Maria; Mariana Botelho; Gil Ceará; Eric Belém; José Alves, Neto Procopio, Aucimar e o Bar do Moi; Yago Coelho e os vaqueiros da fazenda Paloma, Leonardo, Antônio e Nequinha'],
-  ['Canaã dos Carajás, PA', 'Edson da Vila Bom Jesus'],
-  ['Nova Ipixuna, PA', 'Claudecir e Manoel Santos da Reserva Zé Cláudio e Maria'],
-  ['Itupiranga, PA', 'Allan Amazônico; irmã Maria, Dayane Loura, Dona Socorro e Ronaldo Macena da comunidade da Vila do Tauiry'],
-  ['Belém, PA', 'Irene Almeida e Lucas Domires; Rafael da Luz, Samir Dams, e a Associação Fotoativa; Diná Maria Chermont e Raquel Cardoso; Aline Monteiro e Aline Rodrigues'],
-]
+// Agradecimentos da etapa Carajás, por lugar: ficam em lib/agradecimentos.js (usados também na página da etapa)
 
 export default function FichaTecnica() {
   return (
@@ -39,14 +31,15 @@ export default function FichaTecnica() {
       <div className='container'>
         <Cabecalho titulo="ficha técnica" frase="(créditos, financiamento e agradecimentos de cada etapa do projeto)" uso="abra cada etapa para ver os créditos e os agradecimentos." />
         <div className='pilha g-2'>
-          <div className='acordeao'>
-            <Etapa titulo={<>Banco Sonoro Amazônico <span className='peso-normal'>| v 2.0, 2026.</span></>}>
-              <p>O Banco Sonoro Amazônico é um projeto de construção e partilha de sons, registrados a partir de experiências de deslocamento, de convívio e de escuta das múltiplas realidades da Amazônia.</p>
-            </Etapa>
+          {/* 28/11: sem acordeão, o projeto e a versão abertos no topo */}
+          <div className='pb-4'>
+            <h2 className='titulo'>Banco Sonoro Amazônico</h2>
+            <p className='cor-600'>v 2.0, 2026.</p>
           </div>
+          <p>O Banco Sonoro Amazônico é um projeto de construção e partilha de sons, registrados a partir de experiências de deslocamento, de convívio e de escuta das múltiplas realidades da Amazônia.</p>
 
-          <div className='pt-8'>
-            <Credito titulo="concepção, escuta e desenvolvimento"><p>José Viana</p></Credito>
+          <div className='pt-6'>
+            <Credito titulo="concepção, escuta e desenvolvimento"><p>José Viana (<Link href='/jose-viana'>saiba mais</Link>)</p></Credito>
             <Credito titulo="desenvolvimento web"><p>Estúdio Curica</p></Credito>
           </div>
 
@@ -68,7 +61,7 @@ export default function FichaTecnica() {
             </Etapa>
 
             <Etapa titulo={<><span className='peso-normal'>2026.</span> Banco Sonoro Amazônico - Etapa Carajás</>}>
-              <p className='pb-5'>Projeto financiado pelo <b>Edital nº 002/2025 - Cultura Digital</b>, da Política Nacional Aldir Blanc de Fomento à Cultura - PNAB 2025, Governo Federal e Governo do Estado do Pará.</p>
+              <p className='pb-5'>Projeto financiado pelo <b>Edital nº 002/2025 - Cultura Digital</b>, da Política Nacional Aldir Blanc de Fomento à Cultura - PNAB 2025, Governo Federal e Governo do Estado do Pará (<Link href='/etapa-carajas'>saiba mais</Link>).</p>
 
               <Credito titulo="produção local"><p>Amanda Gondim</p></Credito>
               <Credito titulo="apoio local"><p>Margareth Gondim e Thiago Cruz</p></Credito>
@@ -77,12 +70,6 @@ export default function FichaTecnica() {
               <Credito titulo="vídeo de divulgação"><p>Lucas Domires</p></Credito>
 
               <Credito titulo="assessoria de imprensa"><p>Ewa Urfalino</p></Credito>
-
-              <Credito titulo="apoio institucional">
-                <p>Comuna Cepasp (Marabá, PA)</p>
-                <p>Instituto Pontal (Marabá, PA)</p>
-                <p>Associação Fotoativa (Belém, PA)</p>
-              </Credito>
 
               <Credito titulo="agradecimentos pessoais">
                 <div className='pilha g-3'>
@@ -96,6 +83,16 @@ export default function FichaTecnica() {
               </Credito>
 
               <div className='pt-4'><Logos /></div>
+
+              {/* apoio institucional (28/11): logos; o do Instituto Pontal ainda falta */}
+              <div className='pilha g-3 pt-6'>
+                <h6 className='titulo titulo-xs'>apoio institucional</h6>
+                <div className='regua-apoio'>
+                  <img className='logo-fotoativa' src='/images/apoio/fotoativa.png' alt='Associação Fotoativa (Belém, PA)' height={160} width={423} />
+                  <img src='/images/apoio/comuna-cepasp.png' alt='Comuna CEPASP (Marabá, PA)' height={160} width={221} />
+                  <span className='t-sm seminegrito'>Instituto Pontal</span>
+                </div>
+              </div>
             </Etapa>
           </div>
 
