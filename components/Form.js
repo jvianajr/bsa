@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import emailjs from '@emailjs/browser'
 
-// Formulário da página Contato (envia pelo EmailJS; o endereço que recebe é definido no painel do EmailJS,
-// no modelo do e-mail: deve ser joseviana.contato@gmail.com, 28/11).
+// Formulário da página Contato. Envia pelo EmailJS (conta nova de 28/11, ligada a joseviana.contato@gmail.com),
+// com o mesmo modelo do formulário de Ecos; o assunto vem do site, no campo subject.
 export default function Form() {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
@@ -14,8 +14,8 @@ export default function Form() {
       alert('Favor preencher todos os campos do formulário.')
       return
     }
-    const templateParams = { from_name: name, message, email }
-    emailjs.send('service_789rqea', 'template_c6g132p', templateParams, 'c7Hf0SYeVVI_4Jic-').then(
+    const templateParams = { name, from_name: name, message, email, subject: `Contato - Banco Sonoro Amazônico: ${name}` }
+    emailjs.send('service_bsa', 'template_rmtbumd', templateParams, 'K93ldtJ3pws0tqujJ').then(
       (response) => {
         console.log('Email enviado', response.status, response.text)
         alert('Mensagem enviada com sucesso! Responderemos assim que possível.')

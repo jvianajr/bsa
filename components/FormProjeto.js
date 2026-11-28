@@ -3,10 +3,11 @@ import emailjs from '@emailjs/browser'
 
 // Formulário para enviar um projeto que usou sons do BSA.
 // Usa o mesmo serviço de e-mail (EmailJS) do formulário de Contato. O endereço que recebe é definido
-// no painel do EmailJS (modelo do e-mail), não aqui: deve ser joseviana.contato@gmail.com (28/11).
-const SERVICO = 'service_789rqea'
-const MODELO = 'template_c6g132p'
-const CHAVE_PUBLICA = 'c7Hf0SYeVVI_4Jic-'
+// no painel do EmailJS (conta nova de 28/11, ligada a joseviana.contato@gmail.com). O assunto vem do site,
+// no campo subject; o modelo usa {{subject}}, {{name}}, {{email}} e {{message}}.
+const SERVICO = 'service_bsa'
+const MODELO = 'template_rmtbumd'
+const CHAVE_PUBLICA = 'K93ldtJ3pws0tqujJ'
 
 export default function FormProjeto() {
   const [estado, setEstado] = useState('livre') // livre | enviando | ok | erro
@@ -30,7 +31,10 @@ export default function FormProjeto() {
       `Autoriza a exibição no site do BSA: ${d.autoriza ? 'sim' : 'não'}`,
     ].join('\n')
     try {
-      await emailjs.send(SERVICO, MODELO, { from_name: d.nome, email: d.email, message: mensagem }, CHAVE_PUBLICA)
+      await emailjs.send(SERVICO, MODELO, {
+        name: d.nome, from_name: d.nome, email: d.email, message: mensagem,
+        subject: `Ecos - Banco Sonoro Amazônico: ${d.titulo || 'projeto sem título'}`,
+      }, CHAVE_PUBLICA)
       setEstado('ok')
     } catch (err) {
       console.error('Ecos: erro ao enviar projeto', err)
