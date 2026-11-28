@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
+import { useIdioma } from '../lib/idioma'
 
 // Desvios da grade "solta" da página de coleções (em px, só em telas largas).
 // As colunas pares descem meio ícone, para não formar faixas vazias na horizontal;
@@ -21,6 +22,7 @@ function desvio(i) {
 //               O embaralhamento acontece no navegador, depois de a página carregar; antes disso
 //               (e para quem está sem JavaScript) a ordem é a da lista.
 export default function GradeColecoes({ colecoes = [], atual, solta = false, aleatoria = false }) {
+  const { t } = useIdioma()
   const [ordem, setOrdem] = useState(null)
   useEffect(() => {
     if (!aleatoria) return
@@ -39,9 +41,9 @@ export default function GradeColecoes({ colecoes = [], atual, solta = false, ale
             style={solta ? { '--dy': `${dy}px`, '--dx': `${dx}px` } : undefined}>
             {/* o desenho repetido como máscara: ao passar o mouse, ele aparece no verde dos links */}
             <span className='colecao-icone' style={{ '--icone': `url(${c.imagem})` }}>
-              <Image src={c.imagem} width={200} height={200} alt={c.nome} />
+              <Image src={c.imagem} width={200} height={200} alt={t(c.nome, c.nomeEn)} />
             </span>
-            <p><b>{c.nome}</b></p>
+            <p><b>{t(c.nome, c.nomeEn)}</b></p>
           </Link>
         )
       })}

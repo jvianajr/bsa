@@ -3,6 +3,7 @@ import Seo from '../components/Seo'
 import NextLink from 'next/link'
 import { buscarSonsEDownloads, ATUALIZAR_A_CADA } from '../lib/freesound'
 import { rotuloDaTag, tagNaNuvem } from '../lib/sons'
+import { useIdioma } from '../lib/idioma'
 import Cabecalho from '../components/Cabecalho'
 import ListaDeSons from '../components/ListaDeSons'
 
@@ -74,11 +75,12 @@ function montarFaixas(palavras, LARGURA = LARGURA_INICIAL, REM = REM_INICIAL) {
     .filter((f) => f.palavras.length)
 }
 
-export async function getStaticProps() {
+export async function getStaticProps({ locale }) {
+  const en = locale === 'en'
   const { tags } = await buscarSonsEDownloads().catch(() => ({ tags: {} }))
   const lista = Object.entries(tags)
-    .filter(([t]) => tagNaNuvem(t))
-    .map(([tag, n]) => ({ tag, n, rotulo: rotuloDaTag(tag) }))
+    .filter(([t]) => tagNaNuvem(t, en))
+    .map(([tag, n]) => ({ tag, n, rotulo: rotuloDaTag(tag, en) }))
   const max = Math.max(1, ...lista.map((p) => p.n))
   const palavras = lista.map((p) => {
     const peso = Math.log(p.n) / Math.log(Math.max(max, 2)) // 0 (1 som) a 1 (a mais usada)
@@ -145,7 +147,9 @@ function useNuvemViva(ref, faixas) {
 // também a acrescenta. Usa o <dialog> do navegador: fecha com Esc, com o botão "fechar" ou clicando fora.
 const MAX_PALAVRAS = 3
 function JanelaPalavra({ palavras, visivel, aoFechar, aoMudar, aoCombinar }) {
+  const { en, t } = useIdioma()
   const ref = useRef(null)
+  const FALHA = t('Não foi possível buscar os sons agora.', 'The sounds could not be loaded right now.')
   const minimizando = useRef(false)
   const [dados, setDados] = useState(null)
   const [erro, setErro] = useState(null)
@@ -162,10 +166,10 @@ function JanelaPalavra({ palavras, visivel, aoFechar, aoMudar, aoCombinar }) {
     setDados(null); setErro(null)
     if (d) d.scrollTop = 0
     let vivo = true
-    fetch(`/api/sons-da-palavra?tag=${encodeURIComponent(chave)}`)
+    fetch(`/api/sons-da-palavra?tag=${encodeURIComponent(chave)}${en ? '&lang=en' : ''}`)
       .then((r) => r.json())
-      .then((j) => { if (vivo) j.erro ? setErro(j.erro) : setDados(j) })
-      .catch(() => vivo && setErro('Não foi possível buscar os sons agora.'))
+      .then((j) => { if (vivo) j.erro ? setErro(en ? FALHA : j.erro) : setDados(j) })
+      .catch(() => vivo && setErro(FALHA))
     return () => { vivo = false }
   }, [chave])
   if (!palavras.length) return null
@@ -190,20 +194,20 @@ function JanelaPalavra({ palavras, visivel, aoFechar, aoMudar, aoCombinar }) {
               {i > 0 && <span className='cor-600' aria-hidden='true'>+ </span>}
               <span className='palavra-titulo'>{p.rotulo}</span>
               {palavras.length > 1 && (
-                <button type='button' className='tirar-palavra' onClick={() => tirar(p.tag)} aria-label={`tirar ${p.rotulo}`}>×</button>
+                <button type='button' className='tirar-palavra' onClick={() => tirar(p.tag)} aria-label={`${t('tirar', 'remove')} ${p.rotulo}`}>×</button>
               )}
             </span>
           ))}
           {Array.from({ length: vagas }, (_, k) => (
-            <button key={k} type='button' className='vaga-palavra' onClick={aoCombinar}>+ combinar palavra-chave</button>
+            <button key={k} type='button' className='vaga-palavra' onClick={aoCombinar}>{t('+ combinar palavra-chave', '+ combine keyword')}</button>
           ))}
-          {dados && <span className='cor-600 qtd-sons'>({n} {n === 1 ? 'som' : 'sons'})</span>}
+          {dados && <span className='cor-600 qtd-sons'>({n} {n === 1 ? t('som', 'sound') : t('sons', 'sounds')})</span>}
         </h2>
-        <button type='button' className='janela-palavra-fechar' onClick={() => ref.current.close()}>fechar ✕</button>
+        <button type='button' className='janela-palavra-fechar' onClick={() => ref.current.close()}>{t('fechar', 'close')} ✕</button>
       </div>
-      {!dados && !erro && <p className='t-sm cor-600'>carregando os sons…</p>}
+      {!dados && !erro && <p className='t-sm cor-600'>{t('carregando os sons…', 'loading the sounds…')}</p>}
       {erro && <p className='t-sm cor-600'>{erro}</p>}
-      {dados && n === 0 && <p className='t-sm cor-600'>nenhum som tem todas essas palavras. Tire uma delas (×) para ampliar a busca.</p>}
+      {dados && n === 0 && <p className='t-sm cor-600'>{t('nenhum som tem todas essas palavras. Tire uma delas (×) para ampliar a busca.', 'no sound has all of these words. Remove one of them (×) to widen the search.')}</p>}
       {dados && n > 0 && <ListaDeSons key={chave} sons={dados.sons} mostrarColecao aoClicarTag={acrescentar} />}
     </dialog>
   )
@@ -211,16 +215,19 @@ function JanelaPalavra({ palavras, visivel, aoFechar, aoMudar, aoCombinar }) {
 
 // Faixa no rodapé enquanto a pessoa escolhe a próxima palavra na nuvem (janela minimizada).
 function FaixaCombinar({ palavras, aoVoltar, aoCancelar }) {
+  const { t } = useIdioma()
   return (
     <div className='faixa-combinar' role='status'>
-      <span>combinando <b>{palavras.map((p) => p.rotulo).join(' + ')}</b> + … clique em uma palavra para acrescentar</span>
-      <button type='button' onClick={aoVoltar}>voltar aos sons</button>
-      <button type='button' onClick={aoCancelar} aria-label='cancelar e fechar'>✕</button>
+      <span>{t('combinando', 'combining')} <b>{palavras.map((p) => p.rotulo).join(' + ')}</b> + … {t('clique em uma palavra para acrescentar', 'click on a word to add it')}</span>
+      <button type='button' onClick={aoVoltar}>{t('voltar aos sons', 'back to the sounds')}</button>
+      <button type='button' onClick={aoCancelar} aria-label={t('cancelar e fechar', 'cancel and close')}>✕</button>
     </div>
   )
 }
 
 export default function Nuvem({ palavras }) {
+  const { en, t } = useIdioma()
+  const idioma = en ? 'en' : 'pt-BR'
   const ref = useRef(null)
   const total = palavras.length
   const [faixas, setFaixas] = useState(() => montarFaixas(palavras))
@@ -240,10 +247,10 @@ export default function Nuvem({ palavras }) {
   const [modo, setModo] = useState('nuvem')
   const [semente, setSemente] = useState(1) // muda a cada clique em "aleatória", para sortear uma nova ordem
   const lista = modo === 'alfabetica'
-    ? [...palavras].sort((a, b) => a.rotulo.localeCompare(b.rotulo, 'pt-BR'))
+    ? [...palavras].sort((a, b) => a.rotulo.localeCompare(b.rotulo, idioma))
     : modo === 'aleatoria'
       ? [...palavras].sort((a, b) => hash(a.tag + semente) - hash(b.tag + semente))
-      : [...palavras].sort((a, b) => b.n - a.n || a.rotulo.localeCompare(b.rotulo, 'pt-BR'))
+      : [...palavras].sort((a, b) => b.n - a.n || a.rotulo.localeCompare(b.rotulo, idioma))
   // mede a nuvem e refaz o desenho para a largura desta tela (e de novo se a janela mudar de tamanho)
   useEffect(() => {
     let largura = 0
@@ -263,13 +270,13 @@ export default function Nuvem({ palavras }) {
   useNuvemViva(ref, faixas)
   return (
     <>
-      <Seo titulo="Nuvem" descricao="As palavras que descrevem os sons do Banco Sonoro Amazônico. Escolha uma palavra, ou combine até três, para escutar os sons." caminho="/nuvem" />
+      <Seo titulo={t("Nuvem", 'Cloud')} descricao={t("As palavras que descrevem os sons do Banco Sonoro Amazônico. Escolha uma palavra, ou combine até três, para escutar os sons.", 'The words that describe the sounds of the Banco Sonoro Amazônico. Choose a word, or combine up to three, to listen to the sounds.')} caminho="/nuvem" />
       <div className='container'>
-        <Cabecalho titulo="nuvem" frase="(ou como se aproximar dos sons pela palavra)" uso="clique em uma palavra para escutar os sons, ou mude a forma de ver logo abaixo." />
+        <Cabecalho titulo={t("nuvem", 'cloud')} frase={t("(ou como se aproximar dos sons pela palavra)", '(or how to approach the sounds through words)')} uso={t("clique em uma palavra para escutar os sons, ou mude a forma de ver logo abaixo.", 'click on a word to listen to the sounds, or change the way of viewing right below.')} />
         <div className='pilha g-6 pb-10'>
-          <div className='nuvem-modos t-xs' role='group' aria-label='Ver as palavras'>
-            <span className='cor-600'>ver:</span>
-            {[['nuvem', 'em nuvem'], ['alfabetica', 'em ordem alfabética'], ['frequentes', 'das mais frequentes'], ['aleatoria', 'em lista aleatória']].map(([id, nome]) => (
+          <div className='nuvem-modos t-xs' role='group' aria-label={t('Ver as palavras', 'View the words')}>
+            <span className='cor-600'>{t('ver:', 'view:')}</span>
+            {[['nuvem', t('em nuvem', 'as a cloud')], ['alfabetica', t('em ordem alfabética', 'in alphabetical order')], ['frequentes', t('das mais frequentes', 'by most frequent')], ['aleatoria', t('em lista aleatória', 'as a random list')]].map(([id, nome]) => (
               <button key={id} type='button' aria-pressed={modo === id} className={modo === id ? 'ativo' : ''}
                 onClick={() => { setModo(id); if (id === 'aleatoria') setSemente(Math.floor(Math.random() * 1e6)) }}>{nome}</button>
             ))}
@@ -279,7 +286,7 @@ export default function Nuvem({ palavras }) {
               {lista.map((p) => (
                 <li key={p.tag}>
                   <NextLink href={`/tag/${encodeURIComponent(p.tag)}`} prefetch={false} rel='nofollow' className='link'
-                    title={`${p.n} ${p.n === 1 ? 'som' : 'sons'}`} onClick={abrir(p)}>{p.rotulo}</NextLink>
+                    title={`${p.n} ${p.n === 1 ? t('som', 'sound') : t('sons', 'sounds')}`} onClick={abrir(p)}>{p.rotulo}</NextLink>
                 </li>
               ))}
             </ul>
@@ -294,7 +301,7 @@ export default function Nuvem({ palavras }) {
                       key={p.tag}
                       href={`/tag/${encodeURIComponent(p.tag)}`}
                       prefetch={false}
-                      title={`${p.n} ${p.n === 1 ? 'som' : 'sons'}`}
+                      title={`${p.n} ${p.n === 1 ? t('som', 'sound') : t('sons', 'sounds')}`}
                       onClick={abrir(p)}
                       style={{
                         fontSize: `${tamanho(p.peso).toFixed(2)}em`,
@@ -318,7 +325,7 @@ export default function Nuvem({ palavras }) {
           {combinando && abertas.length > 0 && (
             <FaixaCombinar palavras={abertas} aoVoltar={() => setCombinando(false)} aoCancelar={() => { setCombinando(false); setAbertas([]) }} />
           )}
-          <p className='t-xs cor-600'>{total} palavras-chave em português. Os sons também têm palavras-chave em inglês, que aparecem junto de cada som.</p>
+          <p className='t-xs cor-600'>{t(`${total} palavras-chave em português. Os sons também têm palavras-chave em inglês, que aparecem junto de cada som.`, `${total} keywords in English. The sounds also have keywords in Portuguese, shown in the Portuguese version of the site.`)}</p>
         </div>
       </div>
     </>

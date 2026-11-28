@@ -155,15 +155,15 @@
 .com_um_certo {
     padding-top: 24px; /* celular: na linha de cima */
     background-size: 100% 800%;
-    -webkit-mask: url('/images/um-certo.png') left top / 101px 18.6px no-repeat, url('/images/bsa_400px.png') left bottom / 100% auto no-repeat;
-    mask: url('/images/um-certo.png') left top / 101px 18.6px no-repeat, url('/images/bsa_400px.png') left bottom / 100% auto no-repeat;
+    -webkit-mask: var(--antes, url('/images/um-certo.png')) left top / var(--antes-largura, 101px) 18.6px no-repeat, url('/images/bsa_400px.png') left bottom / 100% auto no-repeat;
+    mask: var(--antes, url('/images/um-certo.png')) left top / var(--antes-largura, 101px) 18.6px no-repeat, url('/images/bsa_400px.png') left bottom / 100% auto no-repeat;
 }
 @media (min-width: 48em) {
     .com_um_certo {
-        padding: 0 0 0 117px;
+        padding: 0 0 0 calc(var(--antes-largura, 101px) + 16px);
         background-size: 100% 400%;
-        -webkit-mask: url('/images/um-certo.png') left bottom 3.5px / 101px 18.6px no-repeat, url('/images/bsa_400px.png') right bottom / 400px 39px no-repeat;
-        mask: url('/images/um-certo.png') left bottom 3.5px / 101px 18.6px no-repeat, url('/images/bsa_400px.png') right bottom / 400px 39px no-repeat;
+        -webkit-mask: var(--antes, url('/images/um-certo.png')) left bottom 3.5px / var(--antes-largura, 101px) 18.6px no-repeat, url('/images/bsa_400px.png') right bottom / 400px 39px no-repeat;
+        mask: var(--antes, url('/images/um-certo.png')) left bottom 3.5px / var(--antes-largura, 101px) 18.6px no-repeat, url('/images/bsa_400px.png') right bottom / 400px 39px no-repeat;
     }
 }
 @keyframes logo_flutua {
@@ -196,3 +196,12 @@
     -webkit-mask: var(--palavra) center / contain no-repeat; mask: var(--palavra) center / contain no-repeat; }
 .link_items:has(.palavra_mao) { align-items: flex-end; } /* palavras alinhadas pela linha de base (28/11) */
 .link_items:has(.palavra_mao) a { display: inline-flex; align-items: flex-end; padding: 4px 6px; border-bottom-color: transparent !important; } /* sem a linha embaixo ao passar o mouse (28/11) */
+
+/* troca de idioma, à direita, na linha do menu (29/11) */
+.computador, .celular { position: relative; }
+.idiomas { position: absolute; right: 1rem; display: flex; align-items: flex-end; gap: .75rem; margin: 0; font-size: .8em; z-index: 2; }
+.idiomas a, .idiomas > span { display: inline-flex; align-items: flex-end; }
+.idiomas a { opacity: .6; transition: opacity .2s; }
+.idiomas a:hover { opacity: 1; }
+.computador .idiomas { bottom: calc(1.5rem + 8px + 8px); }
+.celular .idiomas { top: .55rem; right: 1.25rem; }

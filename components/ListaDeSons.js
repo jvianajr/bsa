@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { mostrarTituloAoAbrir } from '../lib/acordeao'
 import Link from 'next/link'
+import { useIdioma } from '../lib/idioma'
 import BotaoDownload from './BotaoDownload'
 import ComentariosDoSom from './ComentariosDoSom'
 
@@ -16,13 +17,18 @@ export const Seta = () => (
 // Título do som: só a parte em português fica em negrito; do canal ([mono]/[stereo]) ou do " | " em diante,
 // a parte em inglês fica no peso normal. É só uma divisão do texto, sem custo para quem visita.
 function TituloDoSom({ nome }) {
+  const { en } = useIdioma()
   const m = /^(.*?)(\s+(?:\[(?:mono|stereo)\]|\|).*)$/i.exec(nome || '')
   if (!m) return <span className='titulo-som'><b>{nome}</b></span>
+  // em inglês, a ordem se inverte: o título em inglês em negrito e o original em português depois
+  const ing = m[2].replace(/^\s*(\[(?:mono|stereo)\]|\|)\s*/i, '')
+  if (en && ing) return <span className='titulo-som'><b>{ing}</b>{/\[mono\]|\[stereo\]/i.exec(m[2]) ? ` ${/\[(?:mono|stereo)\]/i.exec(m[2])[0]} ` : ' | '}<span lang='pt-BR'>{m[1]}</span></span>
   return <span className='titulo-som'><b>{m[1]}</b><span lang='en'>{m[2]}</span></span>
 }
 
 // aoClicarTag (opcional): em vez de abrir a página da tag, chama esta função (usado na janela da Nuvem)
 export default function ListaDeSons({ sons, mostrarColecao = false, aoClicarTag }) {
+  const { t, numero } = useIdioma()
   // O player do Freesound só é carregado quando o som é aberto pela primeira vez.
   // Depois disso ele continua carregado, então o som segue tocando mesmo se a janela for fechada.
   const [abertos, setAbertos] = useState(() => new Set())
@@ -63,16 +69,16 @@ export default function ListaDeSons({ sons, mostrarColecao = false, aoClicarTag 
             <div className='acoes-som'>
               <BotaoDownload id={som.id} />
               <a href={som.licenca.link} target='_blank' rel='noreferrer' className='t-xs cor-600 link'>
-                Licença {som.licenca.nome}
+                {t('Licença', 'License')} {som.licenca.nome}
               </a>
               <span className='t-xs cor-600' style={{ marginLeft: '-.5rem' }}>
-                ({som.num_downloads.toLocaleString('pt-BR')} {som.num_downloads === 1 ? 'download' : 'downloads'})
+                ({numero(som.num_downloads)} {som.num_downloads === 1 ? 'download' : 'downloads'})
               </span>
               <span className='espaco' />
               <ComentariosDoSom som={som} />
             </div>
             {som.agradecimentos && (
-              <p className='t-xs cor-700 pb-2'>Agradecimentos: {som.agradecimentos}</p>
+              <p className='t-xs cor-700 pb-2'>{t('Agradecimentos', 'Thanks')}: {som.agradecimentos}</p>
             )}
             {som.ficha && <p className='t-xs cor-600 pb-1 ficha-som'>{som.ficha}</p>}
             <div className='tags'>
@@ -84,7 +90,7 @@ export default function ListaDeSons({ sons, mostrarColecao = false, aoClicarTag 
             {som.descricao && <p className='t-xs cor-600 pt-4 quebra-linhas'>{som.descricao}</p>}
             {mostrarColecao && som.colecao && (
               <p className='t-xs pt-3'>
-                Da coleção <Link href={`/${som.colecao.slug}/`} className='seminegrito link'>{som.colecao.nome}</Link>
+                {t('Da coleção', 'From the collection')} <Link href={`/${som.colecao.slug}/`} className='seminegrito link'>{som.colecao.nome}</Link>
               </p>
             )}
           </div>

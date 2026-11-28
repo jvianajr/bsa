@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
+import { useIdioma } from '../lib/idioma'
 
 // Um som das coleções, sorteado a cada visita, para a pessoa experimentar o player.
 // O sorteio acontece no navegador, depois que a página carrega.
 export default function SomDeExemplo({ ids = [] }) {
+  const { t } = useIdioma()
   const [id, setId] = useState(null)
 
   function sortear() {
@@ -15,13 +17,13 @@ export default function SomDeExemplo({ ids = [] }) {
 
   return (
     <div>
-      <p className='t-sm pb-2'>Experimente com este som, sorteado entre as coleções:</p>
+      <p className='t-sm pb-2'>{t('Experimente com este som, sorteado entre as coleções:', 'Try it with this sound, drawn at random from the collections:')}</p>
       <div className='proporcao-10-3'>
         {id ? (
           <iframe
             key={id}
             src={`https://freesound.org/embed/sound/iframe/${id}/simple/full_size/`}
-            title='Som de exemplo do Banco Sonoro Amazônico'
+            title={t('Som de exemplo do Banco Sonoro Amazônico', 'Sample sound from the Banco Sonoro Amazônico')}
             loading='lazy'
             scrolling='no'
           />
@@ -30,7 +32,7 @@ export default function SomDeExemplo({ ids = [] }) {
         )}
       </div>
       <button type='button' onClick={sortear} className='botao botao-xs botao-fantasma mt-2'>
-        Sortear outro som
+        {t('Sortear outro som', 'Draw another sound')}
       </button>
     </div>
   )

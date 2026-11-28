@@ -405,3 +405,6 @@ footer .icone { width: 22px; height: 22px; } /* ícones do rodapé, 10% maiores 
 .regua-apoio { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2.25rem; }
 .regua-apoio img { height: 56px; width: auto; }
 .regua-apoio img.logo-fotoativa { height: 39px; } /* 30% menor (28/11) */
+
+/* aviso nas páginas que ainda não têm versão em inglês (29/11) */
+.aviso-idioma { max-width: 896px; margin: 1rem auto 0; padding: 0 16px; font-size: .8rem; color: #4A5568; }

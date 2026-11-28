@@ -2,6 +2,7 @@ import Seo from '../components/Seo'
 import Link from 'next/link'
 import Image from 'next/image'
 
+import { useIdioma } from '../lib/idioma'
 import Cabecalho from '../components/Cabecalho'
 
 const YOUTUBE_PLAYLIST_ITEMS_API = 'https://www.googleapis.com/youtube/v3/playlistItems';
@@ -28,21 +29,22 @@ export async function getServerSideProps() {
 
 
 export default function Mediacao({ data }) {
+    const { t } = useIdioma()
     return (
     <>
-      <Seo titulo="Mediação" descricao="Tutoriais, conversas e materiais educativos para conhecer o Banco Sonoro Amazônico e usar os sons em outras criações." caminho="/mediacao" />
+      <Seo titulo={t("Mediação", 'Mediation')} descricao={t("Tutoriais, conversas e materiais educativos para conhecer o Banco Sonoro Amazônico e usar os sons em outras criações.", 'Tutorials, conversations and educational materials to get to know the Banco Sonoro Amazônico and use its sounds in other creations.')} caminho="/mediacao" />
       <div className='container'>
-      <Cabecalho titulo="mediação" frase="(ou meios para conhecer mais sobre o projeto)" uso="assista aos vídeos e conheça os materiais do projeto." />
+      <Cabecalho titulo={t("mediação", 'mediation')} frase={t("(ou meios para conhecer mais sobre o projeto)", '(or means of getting to know more about the project)')} uso={t("assista aos vídeos e conheça os materiais do projeto.", 'watch the videos and explore the project materials (videos in Portuguese).')} />
       <div className='pilha g-2'>
         {data.items.length === 0 && (
-          <p className='t-sm'>Assista aos vídeos na <a href={`https://www.youtube.com/playlist?list=${PLAYLIST_ID}`} target="_blank" rel="noreferrer"><b>playlist do Banco Sonoro Amazônico no YouTube</b></a>.</p>
+          <p className='t-sm'>{t('Assista aos vídeos na ', 'Watch the videos on the ')}<a href={`https://www.youtube.com/playlist?list=${PLAYLIST_ID}`} target="_blank" rel="noreferrer"><b>{t('playlist do Banco Sonoro Amazônico no YouTube', 'Banco Sonoro Amazônico playlist on YouTube')}</b></a>.</p>
         )}
         <div className='linha pt-5' style={{ alignItems: 'stretch' }}>
   {data.items.map(({ id, snippet = {} }) => {
     const { videoId, title, description, thumbnails = {}, resourceId = {} } = snippet
     const { medium } = thumbnails
     return (
-      <div key={id} style={{ width: '100%' }}>
+      <div key={id} style={{ width: '100%' }} lang='pt-BR'>
  <div className='proporcao-16-9'>
   <iframe src={`https://www.youtube.com/embed/${resourceId.videoId}?controls=0`} scrolling="no" ></iframe>
       </div>

@@ -2,19 +2,21 @@ import Seo from '../components/Seo'
 import Image from 'next/image'
 import FormProjeto from '../components/FormProjeto'
 import projetos from '../lib/projetos'
+import { useIdioma } from '../lib/idioma'
 import Cabecalho from '../components/Cabecalho'
 
 export default function Ecos() {
+  const { t } = useIdioma()
   return (
     <>
-      <Seo titulo="Ecos" descricao="Músicas, filmes, instalações, pesquisas e outras criações feitas com os sons do Banco Sonoro Amazônico. Envie a sua." caminho="/ecos" />
+      <Seo titulo={t("Ecos", 'Echoes')} descricao={t("Músicas, filmes, instalações, pesquisas e outras criações feitas com os sons do Banco Sonoro Amazônico. Envie a sua.", 'Music, films, installations, research and other creations made with the sounds of the Banco Sonoro Amazônico. Send yours.')} caminho="/ecos" />
       <div className='container'>
-        <Cabecalho titulo="ecos" frase="(ou modos para descobrir as outras criações que daqui se fizeram ecoar)" uso="conheça as criações feitas com os sons ou envie a sua." />
+        <Cabecalho titulo={t("ecos", 'echoes')} frase={t("(ou modos para descobrir as outras criações que daqui se fizeram ecoar)", '(or ways to discover the other creations that have echoed from here)')} uso={t("conheça as criações feitas com os sons ou envie a sua.", 'discover the creations made with the sounds or send yours.')} />
         <div className='pilha g-6 pb-10'>
 
           {projetos.length === 0 ? (
             <div className='quadro-vazio'>
-              <p className='t-xl'>Seu projeto vai aparecer aqui.</p>
+              <p className='t-xl'>{t('Seu projeto vai aparecer aqui.', 'Your project will appear here.')}</p>
             </div>
           ) : (
             <div className='grade-2'>
@@ -29,7 +31,7 @@ export default function Ecos() {
                     {p.descricao && <p className='t-sm'>{p.descricao}</p>}
                     {p.link && (
                       <a href={p.link} target='_blank' rel='noreferrer' className='t-sm seminegrito link' style={{ color: 'var(--verde-escuro)' }}>
-                        Ver projeto
+                        {t('Ver projeto', 'View project')}
                       </a>
                     )}
                   </div>
