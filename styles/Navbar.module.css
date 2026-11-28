@@ -150,6 +150,22 @@
 @media (prefers-reduced-motion: no-preference) {
     .logo_degrade { animation: logo_flutua 9s ease-in-out infinite alternate; }
 }
+/* "um certo" antes do logo (experimento 2, 28/11): as duas partes são recortes do mesmo degradê,
+   por isso mudam de cor juntas. Letras 30% menores, apoiadas na base de "banco". */
+.com_um_certo {
+    padding-top: 24px; /* celular: na linha de cima */
+    background-size: 100% 800%;
+    -webkit-mask: url('/images/um-certo.png') left top / 101px 18.6px no-repeat, url('/images/bsa_400px.png') left bottom / 100% auto no-repeat;
+    mask: url('/images/um-certo.png') left top / 101px 18.6px no-repeat, url('/images/bsa_400px.png') left bottom / 100% auto no-repeat;
+}
+@media (min-width: 48em) {
+    .com_um_certo {
+        padding: 0 0 0 117px;
+        background-size: 100% 400%;
+        -webkit-mask: url('/images/um-certo.png') left bottom 3.5px / 101px 18.6px no-repeat, url('/images/bsa_400px.png') right bottom / 400px 39px no-repeat;
+        mask: url('/images/um-certo.png') left bottom 3.5px / 101px 18.6px no-repeat, url('/images/bsa_400px.png') right bottom / 400px 39px no-repeat;
+    }
+}
 @keyframes logo_flutua {
     from { background-position: 50% 0%; }
     to   { background-position: 50% 100%; }

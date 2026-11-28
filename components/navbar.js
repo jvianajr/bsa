@@ -34,6 +34,9 @@ export const MENU = [
 // Experimento (28/11): menu do computador com as palavras escritas à mão pelo autor
 // (imagens em public/images/menu, tiradas das fotos IMG_1701 a 1707). Para voltar ao texto, false.
 const MENU_A_MAO = true
+// Experimento 2 (28/11): "um certo" antes do logo, com letras copiadas das palavras do menu
+// (public/images/um-certo.png; o "r" saiu do "n" de "nuvem"). Para tirar, false.
+const UM_CERTO = true
 const ALTURA_LETRA = 1.15 // em em: altura de uma palavra de altura média (72 px no PNG)
 // parte de cada imagem que fica abaixo da linha de base (o rabo do ç, do p...), medida nos PNGs:
 // as palavras se alinham pela linha de base, como "mediação" (28/11)
@@ -85,11 +88,11 @@ export default function Navbar() {
   return (
     <header className={`${styles.topo} ${topo.classe}`} style={topo.fundo}>
       <div className={styles.logo}>
-        <Link href="/" aria-label="Banco Sonoro Amazônico, página inicial">
+        <Link href="/" aria-label={`${UM_CERTO ? 'um certo ' : ''}Banco Sonoro Amazônico, página inicial`}>
           {topo.classe === styles.escuro ? (
             // topo escuro: as letras do logo são preenchidas com o degradê do fundo das páginas, flutuando devagar
             <span className={styles.logo_sombra}>
-              <span className={styles.logo_degrade}>
+              <span className={`${styles.logo_degrade} ${UM_CERTO ? styles.com_um_certo : ''}`}>
                 <Image src="/images/bsa_400px.png" width="400" height="39" alt="Banco Sonoro Amazonico" priority
                   style={{ maxWidth: '100%', height: 'auto' }} />
               </span>
