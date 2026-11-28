@@ -76,7 +76,7 @@ export default function Home({ quant, numColecoes, downloads, visitas, idsDosSon
         </Seo>
       <div className='container'>
         <div className='pilha g-4 pb-5'>
-          <Cabecalho titulo="Uma coleção de sons" subtitulo={<>para escutar (<i>com fones de ouvido</i>) e fazer ecoar.</>} pb="12" />
+          <Cabecalho titulo="Uma coleção de sons" subtitulo={<>para escutar (<i>com fones de ouvido</i>).</>} pb="12" />
           {/* 28/11: faixa com um espectrograma (Tambor de crioula; antes, Recado da Cigarra) no lugar do desenho circular (BichinhosAnimados) */}
           <FaixaObra faixa='/images/tambor-de-crioula.jpg' faixaLargura={1440} faixaAltura={277}
             inteira='/images/tambor-de-crioula-inteiro.jpg' inteiraLargura={2000} inteiraAltura={1013}
