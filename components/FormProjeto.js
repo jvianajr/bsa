@@ -2,7 +2,8 @@ import { useState } from 'react'
 import emailjs from '@emailjs/browser'
 
 // Formulário para enviar um projeto que usou sons do BSA.
-// Usa o mesmo serviço de e-mail (EmailJS) do formulário de Contato: o envio chega no e-mail do BSA.
+// Usa o mesmo serviço de e-mail (EmailJS) do formulário de Contato. O endereço que recebe é definido
+// no painel do EmailJS (modelo do e-mail), não aqui: deve ser joseviana.contato@gmail.com (28/11).
 const SERVICO = 'service_789rqea'
 const MODELO = 'template_c6g132p'
 const CHAVE_PUBLICA = 'c7Hf0SYeVVI_4Jic-'
@@ -68,7 +69,7 @@ export default function FormProjeto() {
         </label>
         {estado === 'erro' && (
           <div className='aviso aviso-erro' role='alert'>
-            Não foi possível enviar agora. Tente de novo ou escreva para bancosonoroamazonico@gmail.com.
+            Não foi possível enviar agora. Tente de novo ou escreva para joseviana.contato@gmail.com.
           </div>
         )}
         <div>

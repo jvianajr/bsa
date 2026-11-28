@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import emailjs from '@emailjs/browser'
 
-// Formulário da página Contato (envia pelo EmailJS para o e-mail do BSA).
+// Formulário da página Contato (envia pelo EmailJS; o endereço que recebe é definido no painel do EmailJS,
+// no modelo do e-mail: deve ser joseviana.contato@gmail.com, 28/11).
 export default function Form() {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
