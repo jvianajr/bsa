@@ -356,3 +356,7 @@ footer .icone { width: 22px; height: 22px; } /* ícones do rodapé, 10% maiores 
 .janela-comentarios { width: min(92vw, 640px); font-family: var(--fonte); font-weight: 450; } /* dentro da linha de ações (fonte mono), a janela volta à fonte do texto */
 .lista-comentarios { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1rem; }
 .lista-comentarios li { border-bottom: 1px solid var(--cinza-200); padding-bottom: .75rem; }
+
+/* retrato na página José Viana (28/11) */
+.retrato { margin: 0; }
+.retrato img { display: block; width: 100%; height: auto; border-radius: 2px; }

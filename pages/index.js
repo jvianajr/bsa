@@ -111,7 +111,7 @@ export default function Home({ quant, numColecoes, downloads, visitas, idsDosSon
             <p>Ficaremos contentes em conhecer o seu projeto: se possível, envie pela aba <Link href="/ecos"><b>ecos</b></Link>.</p>
           </Janela>
           <Janela grupo='inicio' titulo="Quem torna este projeto possível?">
-            <p>O projeto é concebido e realizado por José Viana, com diversos apoios, parcerias e financiamentos públicos. Na <Link href="/ficha-tecnica"><b>ficha técnica</b></Link> estão os nomes das pessoas, comunidades e instituições que tornaram possível a realização de cada etapa.</p>
+            <p>O projeto é concebido e realizado por <Link href="/jose-viana"><b>José Viana</b></Link>, com diversos apoios, parcerias e financiamentos públicos. Na <Link href="/ficha-tecnica"><b>ficha técnica</b></Link> estão os nomes das pessoas, comunidades e instituições que tornaram possível a realização de cada etapa.</p>
             <p>A primeira etapa (2022), <i>Imersão, criação e partilha</i>, foi realizada com o <b>Prêmio Preamar de Cultura e Arte 2022</b> (Edital nº 001/2022), da Secretaria de Cultura do Governo do Estado do Pará.</p>
             <div className='pb-4'>
               <Image src="/images/preamar-secult.png" width="300" height="100" alt="Preamar Cultura e Arte 2022" />
