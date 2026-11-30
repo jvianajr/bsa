@@ -30,7 +30,7 @@ export default function FaixaObra() {
         <div className='faixa-obra-espaco' style={{ aspectRatio: `${LARGURA} / ${ALTURA}` }}>
           <noscript><img src={`/images/${o.arquivo}.jpg`} width={LARGURA} height={ALTURA} alt={t(o.alt, o.altEn)} /></noscript>
         </div>
-        <figcaption><noscript><Ficha obra={o} /></noscript>&nbsp;</figcaption>
+        <figcaption><noscript><Titulo obra={o} /></noscript>&nbsp;</figcaption>
       </figure>
     )
   }
@@ -41,20 +41,25 @@ export default function FaixaObra() {
         aria-label={`${t('Ver em tamanho grande', 'View full size')}: ${obra.titulo}`}>
         <Image src={`/images/${obra.arquivo}.jpg`} width={LARGURA} height={ALTURA} alt={t(obra.alt, obra.altEn)} loading='eager' />
       </button>
-      <figcaption><Ficha obra={obra} /> <button type='button' className='faixa-obra-link' onClick={() => ref.current.showModal()}>{t('ver em tamanho grande', 'view full size')}</button></figcaption>
+      <figcaption><Titulo obra={obra} /> <button type='button' className='faixa-obra-link' onClick={() => ref.current.showModal()}>{t('ver em tamanho grande', 'view full size')}</button></figcaption>
 
       <dialog ref={ref} className='janela-obra' aria-label={obra.titulo}
         onClick={(e) => { if (e.target === e.currentTarget) ref.current.close() }}>
         <button type='button' className='janela-palavra-fechar janela-obra-fechar' onClick={() => ref.current.close()}>{t('fechar', 'close')} ✕</button>
         <Image src={`/images/${obra.arquivo}-inteiro.jpg`} width={obra.largura} height={obra.altura} alt={t(obra.alt, obra.altEn)} sizes='92vw' />
-        <div className='janela-obra-texto'><p><Ficha obra={obra} /></p></div>
+        <div className='janela-obra-texto'><p className='t-xs'><Ficha obra={obra} /></p></div>
       </dialog>
     </figure>
   )
 }
 
-function Ficha({ obra }) {
+// Na página, só o título (29/11); a ficha completa aparece na imagem ampliada.
+function Titulo({ obra }) {
   const { en } = useIdioma()
   // em inglês, o título original vem com a tradução entre parênteses
-  return <><i>{obra.titulo}</i>{en && obra.tituloEn ? ` (${obra.tituloEn})` : ''}. {obra.serie}. {obra.autoria}, {obra.ano}.</>
+  return <><i>{obra.titulo}</i>{en && obra.tituloEn ? ` (${obra.tituloEn})` : ''}</>
+}
+
+function Ficha({ obra }) {
+  return <><Titulo obra={obra} />. {obra.serie}. {obra.autoria}, {obra.ano}.</>
 }
