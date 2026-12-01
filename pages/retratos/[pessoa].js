@@ -37,7 +37,7 @@ export default function PaginaDoRetrato({ endereco, pessoa, d }) {
         <Cabecalho titulo={d.nome.toLowerCase()} frase={d.frase || `(${d.lugar.toLowerCase()})`} uso={d.uso ? d.uso : varias ? `${d.gravacoes.length} gravações para escutar.` : 'um retrato para escutar.'} />
         <div className='pilha g-6 pb-10'>
           <p className='citacao t-sm'>Esta página ainda não foi publicada. Este link é reservado, para que quem fala ({d.autorizacao}) possa ver, escutar e dizer se autoriza a publicação.</p>
-          {d.retrato && <Retrato r={d.retrato} meioTom={arquivo('retrato', d.retrato.n - 1)} foto={arquivo('foto', 0)} />}
+          {d.retrato && <Retrato r={d.retrato} meioTom={arquivo('retrato', d.retrato.n - 1)} foto={arquivo('foto', d.retrato.n - 1)} />}
           {d.gravacoes.map((g, i) => (
             <section key={i} className='pilha g-3 pb-5' aria-label={g.titulo}>
               <h2 className='titulo titulo-xs'>{g.titulo} <span className='peso-normal cor-600'>· {g.data}</span></h2>
