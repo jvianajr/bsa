@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import Seo from '../components/Seo'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -32,7 +33,7 @@ export async function getStaticProps() {
       quant: semFreesound ? null : colecoes.reduce((total, c) => total + c.numSons, 0),
       numColecoes: colecoes.length,
     },
-    revalidate: semFreesound ? 60 : ATUALIZAR_A_CADA // os números vêm do acervo, renovado uma vez por dia
+    revalidate: semFreesound ? 60 : visitas === null ? 600 : ATUALIZAR_A_CADA // os números vêm do acervo, renovado uma vez por dia
   }
 }
 
@@ -67,7 +68,10 @@ const DADOS_ESTRUTURADOS = {
   ]
 }
 
-export default function Home({ quant, numColecoes, downloads, visitas, idsDosSons }) {
+export default function Home({ quant, numColecoes, downloads, visitas: visitasDaPagina, idsDosSons }) {
+  // o número de visitas vem com a página e é conferido de novo no navegador (01/12: a consulta falhou ao gerar a página e a frase sumiu)
+  const [visitas, setVisitas] = useState(visitasDaPagina)
+  useEffect(() => { buscarTotalVisitas(1).then((n) => n && setVisitas(n)).catch(() => {}) }, [])
   const { en, t, numero } = useIdioma()
   const licenca = `https://creativecommons.org/licenses/by-nc/4.0/deed.${en ? 'en' : 'pt_BR'}`
   return (

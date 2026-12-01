@@ -75,7 +75,7 @@ export default function FichaTecnica() {
 
               <Credito titulo={t("vídeo de divulgação", 'promotional video')}><p>Lucas Domires</p></Credito>
 
-              <Credito titulo={t("assessoria de imprensa", 'press relations')}><p>Ewa Urfalino</p></Credito>
+              <Credito titulo={t("assistência editorial", 'editorial assistance')}><p>Ewa Urfalino</p></Credito>
 
               <Credito titulo={t("agradecimentos pessoais", 'personal thanks')}>
                 <div className='pilha g-3'>
