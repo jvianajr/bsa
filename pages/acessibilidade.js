@@ -33,8 +33,8 @@ export default function Acessibilidade() {
             <li>{t(<>animações reduzidas para quem configura o computador ou o celular para ter menos movimento.</>,
             <>reduced animations for those who set their computer or phone to have less motion.</>)}</li>
           </ul>
-          <p>{t(<>Em preparação: vídeo de apresentação do projeto em Libras e legendas nos vídeos da <Link href='/mediacao'><b>mediação</b></Link>.</>,
-            <>In preparation: a video presenting the project in Libras (Brazilian Sign Language) and subtitles for the <Link href='/mediacao'><b>mediation</b></Link> videos.</>)}</p>
+          <p>{t(<>Em preparação: legendas nos vídeos da <Link href='/mediacao'><b>mediação</b></Link>.</>,
+            <>In preparation: subtitles for the <Link href='/mediacao'><b>mediation</b></Link> videos.</>)}</p>
           <p>{t(<>Encontrou alguma barreira para navegar ou escutar? Escreva pelo <Link href='/contato'><b>contato</b></Link>. Sua mensagem ajuda a melhorar o site.</>,
             <>Did you find any barrier to navigating or listening? Write through the <Link href='/contato'><b>contact</b></Link> page. Your message helps improve the site.</>)}</p>
         </div>
