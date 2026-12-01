@@ -6,7 +6,8 @@ import { useIdioma } from '../lib/idioma'
 // a roda do mouse com Shift, o dedo no celular, ou as setas do teclado (com a faixa em foco).
 // Ao clicar numa imagem, ela abre grande numa janela (popup), com a legenda e setas para a anterior e a próxima.
 //   imagens: [{ arquivo, previa, previaLargura, largura, altura, legenda, alt }]
-export default function GaleriaHorizontal({ imagens = [], rotulo = 'Imagens' }) {
+// cores: as fotos da faixa em meio-tom, com as cores dos links das coleções em sequência ao longo da faixa; ao passar o mouse, a foto volta às cores normais
+export default function GaleriaHorizontal({ imagens = [], rotulo = 'Imagens', cores = false }) {
   const { t } = useIdioma()
   const janela = useRef(null)
   const faixa = useRef(null)
@@ -15,6 +16,7 @@ export default function GaleriaHorizontal({ imagens = [], rotulo = 'Imagens' }) 
   const arrasto = useRef(null) // { x, rolagem, moveu }
   const img = imagens[atual]
   const idFaixa = 'galeria-faixa'
+  const inicio = (i) => imagens.slice(0, i).reduce((x, m) => x + m.previaLargura / 360, 0) // onde a foto começa na faixa (em alturas de foto), para a cor seguir de uma para a outra
 
   // mostra ou esconde as setas conforme a faixa está no começo ou no fim
   function atualizarPontas() {
@@ -77,11 +79,11 @@ export default function GaleriaHorizontal({ imagens = [], rotulo = 'Imagens' }) 
       <div className='galeria-moldura'>
         <button type='button' className='galeria-passo galeria-passo-esq' onClick={() => rolar(-1)} disabled={pontas.inicio}
           aria-label={t('Rolar as imagens para a esquerda', 'Scroll images to the left')} aria-controls={idFaixa}>‹</button>
-        <div id={idFaixa} ref={faixa} className='galeria-horizontal' role='region' aria-label={t(`${rotulo}: ${imagens.length} imagens. Use as setas do teclado para rolar.`, `${rotulo}: ${imagens.length} images. Use the arrow keys to scroll.`)} tabIndex={0}
+        <div id={idFaixa} ref={faixa} className={`galeria-horizontal${cores ? ' galeria-cores' : ''}`} role='region' aria-label={t(`${rotulo}: ${imagens.length} imagens. Use as setas do teclado para rolar.`, `${rotulo}: ${imagens.length} images. Use the arrow keys to scroll.`)} tabIndex={0}
           onScroll={atualizarPontas} onPointerDown={aoApertar} onPointerMove={aoMover} onPointerUp={aoSoltar} onPointerCancel={aoSoltar}
           onDragStart={(e) => e.preventDefault()}>
           {imagens.map((m, i) => (
-            <button key={m.arquivo} type='button' className='galeria-item' onClick={() => abrir(i)}
+            <button key={m.arquivo} type='button' className='galeria-item' onClick={() => abrir(i)} style={cores ? { '--p': inicio(i).toFixed(3), '--i': i } : undefined}
               aria-label={t(`Ampliar imagem ${i + 1} de ${imagens.length}: ${m.legenda}`, `Enlarge image ${i + 1} of ${imagens.length}: ${m.legenda}`)}>
               <img src={m.previa} width={m.previaLargura} height={360} alt='' loading={i < 4 ? 'eager' : 'lazy'} decoding='async' draggable={false} />
             </button>

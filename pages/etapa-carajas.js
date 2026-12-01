@@ -11,7 +11,7 @@ import { AGRADECIMENTOS_CARAJAS, AGRADECIMENTOS_CARAJAS_EN } from '../lib/agrade
 // (eventos/Release de lancamento - Banco Sonoro Amazonico Carajas.pdf), 28/11/2026. As legendas das fotos também são
 // provisórias: descrevem o que se vê e o lugar provável; conferir lugares e nomes antes de publicar.
 const FOTOS = [
-  ['32', 270, 960, 1280, 'Com Dona Socorro, na Vila do Tauiry, Itupiranga, PA.', 'José Viana ajusta os microfones sobre um monte de cocos babaçu, com uma quebradeira trabalhando ao fundo.'],
+  ['32', 270, 960, 1280, 'Com Dona Socorro, na Vila do Tauiry, Itupiranga, PA. Foto: Allan Amazônico.', 'José Viana ajusta os microfones sobre um monte de cocos babaçu, com uma quebradeira trabalhando ao fundo.'],
   ['01', 479, 1800, 1352, 'Pedral do Lourenção, rio Tocantins, com Ronaldo Macena, Itupiranga, PA.', 'Homem na popa de uma canoa a motor aponta para a margem do rio, ao entardecer, com uma praia de areia ao fundo.'],
   ['02', 479, 1800, 1352, 'Estrada no sudeste do Pará, entre linhas de transmissão.', 'Uma moto com duas pessoas numa rodovia vazia, com postes e uma torre de energia à direita.'],
   ['03', 480, 1800, 1350, 'Sala da casa de Jerônio, em Alto Alegre do Pindaré, MA.', 'Par de microfones com protetores de pelúcia em primeiro plano, diante de uma porta de madeira aberta para uma árvore na rua.'],
@@ -19,13 +19,14 @@ const FOTOS = [
   ['05', 270, 1350, 1800, 'Quarto de hotel.', 'Quarto escuro com cama desarrumada, fones de ouvido e um microfone num tripé perto da janela.'],
   ['06', 480, 1500, 1125, 'Vagões de minério à beira da ferrovia.', 'Vagões de carga cor de ferrugem entre o capim alto, com um microfone em primeiro plano.'],
   ['07', 480, 1800, 1350, 'Estação de Alto Alegre do Pindaré, MA.', 'Pessoas sentadas num banco verde de uma estação coberta, com malas e uma caixa térmica.'],
+  ['21', 480, 1500, 1125, 'Trabalhadores à beira da Estrada de Ferro Carajás, vistos da janela do trem de passageiros.', 'Dois trabalhadores de uniforme laranja e capacete ao lado dos trilhos, com dormentes empilhados na terra vermelha.'],
   ['08', 480, 1800, 1350, 'A cidade vista do alto de uma estrada de terra, entre as serras, Parauapebas, PA.', 'Par de microfones num sarrafo, segurado diante de uma estrada de terra que desce para uma cidade cercada de serras.'],
   ['09', 480, 1800, 1350, 'Abrigo de palha à beira da estrada.', 'Um abrigo coberto de palha seca na beira de uma estrada de terra vermelha, sob um céu com nuvens.'],
-  ['33', 480, 1800, 1350, 'Com Eric Belém.', 'Selfie noturna de duas pessoas sorrindo diante de um gradil verde e amarelo; uma delas, de touca listrada, faz sinal de positivo.'],
+  ['23', 480, 1800, 1350, 'Com Juan Baez, na Rodoviária de Parauapebas, PA.', 'Selfie de dois homens numa rodoviária cheia, diante dos guichês das empresas de ônibus.'],
   ['10', 480, 1800, 1350, 'Rodoviária de Parauapebas, PA.', 'Pessoas em silhueta no saguão de uma rodoviária, com o guichê de uma empresa de ônibus e uma lanchonete ao fundo.'],
+  ['26', 480, 1600, 1200, 'Roda de conversa no Espaço Cultural Comuna CEPASP, em Marabá, PA, durante o Encontro dos Saberes Amazônicos. Foto: Thiago Martins.', 'José Viana numa mesa com notebook e projetor, diante de pessoas sentadas em roda, numa sala com cartazes na parede.'],
   ['11', 480, 1800, 1350, 'Com Mano Souza, Thiago Martins, Zequinha e Gabriel Lopes, no Espaço Cultural Comuna CEPASP, Marabá, PA.', 'Selfie de cinco pessoas sorrindo, três delas com camisas vermelhas, diante de uma estante de livros.'],
   ['12', 480, 1800, 1350, 'Com Margareth Gondim, Pyrucaba, Marabá, PA.', 'Selfie de um homem e uma mulher de óculos e trança, sob árvores altas iluminadas pelo sol.'],
-  ['13', 270, 1350, 1800, 'Microfones no teto do carro, na Zona Industrial de Marabá, PA.', 'José Viana ao volante, de fones de ouvido e óculos vermelhos, com um par de microfones montado no teto do carro.'],
   ['14', 480, 1800, 1350, 'Com Allan Amazônico e Irmã Maria, na Vila do Tauiry, Itupiranga, PA.', 'Selfie de três pessoas sorrindo diante de uma parede de madeira rosa.'],
   ['15', 480, 1800, 1350, 'A caminho do Pedral do Lourenção, rio Tocantins.', 'Interior de uma canoa de madeira avançando no rio largo, com os protetores dos microfones nos cantos.'],
   ['34', 480, 1800, 1350, 'Zé Cláudio e Maria, na reserva.', 'Retrato do casal desenhado a lápis sobre uma placa de madeira descascada, com castanheiras ao fundo.'],
@@ -37,14 +38,11 @@ const FOTOS = [
   ['19', 480, 1800, 1350, 'Cavalgada em Parauapebas, PA.', 'Grupo de cavaleiros de chapéu avançando numa estrada de terra, entre palmeiras e capim.'],
   ['20', 480, 1800, 1350, 'Linhões elétricos na Zona Industrial de Marabá, PA.', 'Silhueta de um microfone contra o céu azul, com postes, fios e torres de energia.'],
   ['37', 480, 1800, 1350, 'Na Zona Industrial.', 'Mão segura um sarrafo com um par de microfones diante de uma estrutura de ferro coberta de pó vermelho.'],
-  ['21', 480, 1500, 1125, 'Trabalhadores à beira da Estrada de Ferro Carajás, vistos da janela do trem de passageiros.', 'Dois trabalhadores de uniforme laranja e capacete ao lado dos trilhos, com dormentes empilhados na terra vermelha.'],
-  ['23', 480, 1800, 1350, 'Com Juan Baez, na Rodoviária de Parauapebas, PA.', 'Selfie de dois homens numa rodoviária cheia, diante dos guichês das empresas de ônibus.'],
+  ['33', 480, 1800, 1350, 'Com Eric Belém.', 'Selfie noturna de duas pessoas sorrindo diante de um gradil verde e amarelo; uma delas, de touca listrada, faz sinal de positivo.'],
   ['24', 480, 1500, 1125, 'Esquina em Itupiranga, PA.', 'Pequena construção branca com a palavra Bar pintada em amarelo, numa esquina de rua de terra.'],
-  ['25', 480, 1800, 1350, 'Com Mano Souza e Mestre Zequinha.', 'Selfie noturna de três pessoas sentadas em cadeiras de fio coloridas, junto a um gradil verde.'],
-  ['26', 480, 1600, 1200, 'Roda de conversa no Espaço Cultural Comuna CEPASP, em Marabá, PA, durante o Encontro dos Saberes Amazônicos.', 'José Viana numa mesa com notebook e projetor, diante de pessoas sentadas em roda, numa sala com cartazes na parede.'],
-  ['27', 270, 1200, 1600, 'Escuta à beira do lago, antiga cratera de Serra Pelada, Curionópolis, PA.', 'José Viana de camisa amarela, de costas, com fones e gravador, na margem de um lago cercado de morros verdes.'],
-  ['28', 270, 1125, 1500, 'Irmã Maria, Dona Socorro e Dayane Loura, quebradeiras de coco babaçu da Vila do Tauiry, Itupiranga, PA.', 'Três mulheres quebram coco babaçu num quintal sombreado, enquanto José Viana, de fones, grava sentado no chão.'],
-  ['29', 270, 960, 1280, 'Ponta das Gaivotas, com Ronaldo Macena, Pedral do Lourenção, Itupiranga, PA.', 'José Viana, de fones e com os microfones na mão, caminha na areia ao lado de um homem, contra o sol baixo sobre o rio.'],
+  ['27', 270, 1200, 1600, 'Escuta à beira do lago, antiga cratera de Serra Pelada, Curionópolis, PA. Foto: Jessica Oliveira.', 'José Viana de camisa amarela, de costas, com fones e gravador, na margem de um lago cercado de morros verdes.'],
+  ['28', 270, 1125, 1500, 'Irmã Maria, Dona Socorro e Dayane Loura, quebradeiras de coco babaçu da Vila do Tauiry, Itupiranga, PA. Foto: Allan Amazônico.', 'Três mulheres quebram coco babaçu num quintal sombreado, enquanto José Viana, de fones, grava sentado no chão.'],
+  ['29', 270, 960, 1280, 'Ponta das Gaivotas, com Ronaldo Macena, Pedral do Lourenção, Itupiranga, PA. Foto: Allan Amazônico.', 'José Viana, de fones e com os microfones na mão, caminha na areia ao lado de um homem, contra o sol baixo sobre o rio.'],
 ].map(([n, previaLargura, largura, altura, legenda, alt]) => ({
   arquivo: `/images/carajas/${n}.jpg`, previa: `/images/carajas/${n}-p.jpg`, previaLargura, largura, altura, legenda, alt,
 }))
@@ -67,7 +65,7 @@ export default function EtapaCarajas() {
       </div>
 
       <div className='grade-larga-galeria'>
-        <GaleriaHorizontal imagens={t(FOTOS, FOTOS_INGLES)} rotulo={t('Imagens da etapa Carajás', 'Images of the Carajás stage')} />
+        <GaleriaHorizontal cores imagens={t(FOTOS, FOTOS_INGLES)} rotulo={t('Imagens da etapa Carajás', 'Images of the Carajás stage')} />
       </div>
 
       <div className='container'>
@@ -107,7 +105,6 @@ export default function EtapaCarajas() {
               <img className='logo-fotoativa' src='/images/apoio/fotoativa.png' alt='Associação Fotoativa' height={160} width={423} />
               <img src='/images/apoio/comuna-cepasp.png' alt='Comuna CEPASP, Marabá' height={160} width={221} />
               <img src='/images/apoio/encontro-saberes.png' alt='Encontro dos Saberes Amazônicos: Rios de Cultura Viva, 2026' height={160} width={357} />
-              <img src='/images/apoio/rios-de-saberes.png' alt='Campanha Rios de Saberes: cultura viva e cidadania ambiental' height={160} width={156} />
               {/* Instituto Pontal: falta o arquivo do logo */}
               <span className='t-sm seminegrito'>Instituto Pontal</span>
             </div>

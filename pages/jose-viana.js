@@ -1,6 +1,6 @@
-import Image from 'next/image'
 import Seo from '../components/Seo'
 import { useIdioma } from '../lib/idioma'
+import RetratoCor from '../components/RetratoCor'
 import Cabecalho from '../components/Cabecalho'
 
 // Página sobre José Viana, que concebe e realiza o Banco Sonoro Amazônico.
@@ -16,7 +16,8 @@ export default function JoseViana() {
           uso={t("conheça quem concebe e realiza o Banco Sonoro Amazônico.", 'meet the person who conceives and carries out the Banco Sonoro Amazônico.')} />
         <div className='pilha g-5 pb-10'>
           <figure className='retrato pb-5'>
-            <Image src='/images/jose-viana-retrato.jpg' width={1400} height={1050} sizes='(min-width: 896px) 864px, 100vw'
+            {/* 30/11: a foto inteira em meio-tom, com as cores dos links das coleções (a imagem é uma máscara; ver components/RetratoCor.js) */}
+            <RetratoCor meioTom='/images/jose-viana-retrato-cor.webp' foto='/images/jose-viana-retrato.jpg' l={1400} a={1050} largura='54rem'
               alt={t("José Viana se fotografa no espelho de uma barbearia de paredes de madeira azul, com o barbeiro atrás dele segurando um espelho de mão.", 'José Viana photographs himself in the mirror of a barbershop with blue wooden walls, with the barber behind him holding a hand mirror.')} />
             <figcaption>{t(<>Autorretrato com cabeleireiro na Barbearia Martins, em Parauapebas, PA, Brasil, 2026.</>,
             <>Self-portrait with hairdresser at Barbearia Martins, in Parauapebas, PA, Brazil, 2026.</>)}</figcaption>

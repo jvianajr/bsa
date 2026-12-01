@@ -88,9 +88,9 @@ export default function Home({ quant, numColecoes, downloads, visitas, idsDosSon
               <>The BSA is currently in version 2.0 (with the <Link href="/etapa-carajas"><b>Carajás stage</b></Link>) and holds {quant ? <b>{quant} sounds</b> : 'sounds'}, organized into <i>{numColecoes} collections</i>.</>)}</p>
         </div>
         <div className='acordeao pt-10 pb-10'>
-          <Janela grupo='inicio' titulo={t("Qual a intenção do projeto?", "What is the project's intention?")}>
-            <p>{t(<>O BSA foi inicialmente pensado como fonte de recursos sonoros para outras criações — montagens, remixagens e experimentações com diversas linguagens —, mas também se constitui como um dispositivo de escuta e de memória, contribuindo para conceber, de forma fragmentária e a partir das múltiplas realidades, possíveis ideias sobre a Amazônia.</>,
-              <>The BSA was first conceived as a source of sound resources for other creations — montages, remixes and experiments in different languages —, but it is also a device for listening and for memory, helping to conceive, in fragments and from multiple realities, possible ideas of the Amazon.</>)}</p>
+          <Janela grupo='inicio' titulo={t("Quais as intenções do projeto?", "What are the project's intentions?")}>
+            <p>{t(<>O BSA foi inicialmente pensado como fonte de recursos sonoros para outras criações — montagens, remixagens e experimentações em diversas linguagens. Para além disso, vem se constituindo, pouco a pouco, como um dispositivo de escuta e de memória, contribuindo para conceber, de forma fragmentária e não editada, possíveis ideias sobre a Amazônia.</>,
+              <>The BSA was first conceived as a source of sound resources for other creations — montages, remixes and experiments in different languages. Beyond that, it has been taking shape, little by little, as a device for listening and for memory, helping to conceive, in a fragmentary and unedited way, possible ideas of the Amazon.</>)}</p>
           </Janela>
           <Janela grupo='inicio' titulo={t("Como navegar no site?", "How do I navigate the site?")}>
             <p>{t(<>O site foi projetado para funcionar no computador e no celular, sendo uma obra acessível em qualquer lugar e tempo. Sugerimos o uso de fones de ouvido.</>,
@@ -122,7 +122,7 @@ export default function Home({ quant, numColecoes, downloads, visitas, idsDosSon
             <p>{t(<>Ficaremos contentes em conhecer o seu projeto: se possível, envie pela aba <Link href="/ecos"><b>ecos</b></Link>.</>,
               <>We would be happy to get to know your project: if possible, send it through the <Link href="/ecos"><b>echoes</b></Link> page.</>)}</p>
           </Janela>
-          <Janela grupo='inicio' titulo={t("Quem torna este projeto possível?", "Who makes this project possible?")}>
+          <Janela grupo='inicio' titulo={t("Como se dá a realização deste projeto?", "How is this project carried out?")}>
             <p>{t(<>O projeto é concebido e realizado por <Link href="/jose-viana"><b>José Viana</b></Link>, com diversos apoios, parcerias e financiamentos públicos. Na <Link href="/ficha-tecnica"><b>ficha técnica</b></Link> estão os nomes das pessoas, comunidades e instituições que tornaram possível a realização de cada etapa.</>,
               <>The project is conceived and carried out by <Link href="/jose-viana"><b>José Viana</b></Link>, with a range of support, partnerships and public funding. The <Link href="/ficha-tecnica"><b>credits</b></Link> list the people, communities and institutions that made each stage possible.</>)}</p>
             <p>{t(<>A primeira etapa (2022), <i>Imersão, criação e partilha</i>, foi realizada com o <b>Prêmio Preamar de Cultura e Arte 2022</b> (Edital nº 001/2022), da Secretaria de Cultura do Governo do Estado do Pará.</>,
